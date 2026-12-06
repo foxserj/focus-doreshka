@@ -1,0 +1,10 @@
+
+const CACHE='focus-doreshka-standalone-fe00b024aa54';
+const FILES=["/focus-doreshka/index.html","/focus-doreshka/assets/index-DjLrdvLK.js","/focus-doreshka/assets/StandaloneApp-Csnj1o_P.js","/focus-doreshka/assets/StandaloneApp-DxEg3PyB.css","/focus-doreshka/assets/Yq6W-LOTXCb04q32xlpwtMZfrxE-rat7GD3o.woff2","/focus-doreshka/assets/Yq6W-LOTXCb04q32xlpwtcZfrxE-D6H-S6MW.woff2","/focus-doreshka/assets/Yq6W-LOTXCb04q32xlpwu8Zf-D5afBTBx.woff2","/focus-doreshka/assets/Yq6W-LOTXCb04q32xlpwv8ZfrxE-C627f1f8.woff2","/focus-doreshka/assets/index-amtu_f6C.css","/focus-doreshka/assets/q5uCsoe9Lv5t7Meb31EcEx18hLxR-B-I5lbAQ.woff2","/focus-doreshka/assets/q5uCsoe9Lv5t7Meb31EcEx58hLxR-hICkpzq7.woff2","/focus-doreshka/assets/q5uCsoe9Lv5t7Meb31EcExN8hA-BS5oQT7X.woff2","/focus-doreshka/assets/q5uCsoe9Lv5t7Meb31EcExd8hLxR-mKek_fSS.woff2","/focus-doreshka/assets/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk-DIC32ArD.woff2","/focus-doreshka/assets/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg-6fWv1k7M.woff2","/focus-doreshka/assets/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk-D3oMJlXt.woff2","/focus-doreshka/assets/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk-Buze_B52.woff2","/focus-doreshka/assets/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk-BehTv68k.woff2"];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('focus-doreshka-standalone-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{
+ const url=new URL(event.request.url);
+ if(event.request.method!=='GET'||url.origin!==self.location.origin||!url.pathname.startsWith("/focus-doreshka/"))return;
+ event.respondWith(caches.match(event.request).then(hit=>hit||fetch(event.request).catch(error=>{if(event.request.mode==='navigate')return caches.match("/focus-doreshka/index.html");throw error;})));
+});
